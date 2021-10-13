@@ -17,6 +17,69 @@ The programming basics module is designed to train the participants to approach 
 
 ### String Methods
 
+In JavaScript when we create a string, we can start using the built-in methods of the object `String`, such as finding the length of a text string, joining, splinting and many more.
+
+#### Length of the String
+
+One of the simplest method is to know how big a piece of text is. 
+
+```js
+let str = "Hello!"
+str.length; // returns 5
+```
+
+In the above example, the variable `str` is of type string and contains 5 characters. In a way, strings are similar to array, or strings are a "collection of characters".
+
+#### Retrieving char from index
+
+To get a specific character from a string we use the **square bracket notation**, similar to the array, and pass the index of the char.
+
+```js
+str[0]; // returns "H"
+
+str[str.length - 1] // returns "o" -> the last index.
+```
+
+We could also do the reverse and search for a char in the text, and get the index as a return.
+
+```
+str.indexOf("e") // returns 1
+```
+
+The above code searches for the char "e" inside the world "hello" and returns the index of the first occurrence, in this case 1.  
+
+To remove a substring from a text, the method `slice` is very useful. It accepts two arguments, the starting index and optional end index.
+
+```js
+str.slice(2) // returns "llo!"
+
+str.slice(1, 3) // returns "el" from 1 up to, but not included, 3
+```
+
+#### changing case
+
+Two methods for changing case is `toLowerCae()` and `toUpperCase()`. Useful to normalize user input to store a in a database.
+
+```js
+str.toLowerCase() // returns "hello!"
+str.toUpperCase() // returns "HELLO!"
+```
+
+#### Updating parts of a string
+
+To replace part a string to something else with `replace()` method can be very powerful and complex using regular expression. For now a simple example is just by using a substring like so:
+
+```js
+str.replace("!", "?") // returns "Hello?"
+```
+
+The code above finds the first occurrence of the char "!" and replaces with the "?". 
+
+For the full list of Strings methods check the mozilla documentation.
+
+- [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
+- [26 strings methods](https://betterprogramming.pub/26-string-methods-in-javascript-6957500cf03f)
+
 
 ## Functions I
 
