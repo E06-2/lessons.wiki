@@ -100,7 +100,7 @@ const square = x => x * x
 
 ```
 
-## Resources
+### Resources
 
 - [understanding basics](https://codeburst.io/javascript-functions-understanding-the-basics-207dbf42ed99)
 - [Eloquent Functions](https://eloquentjavascript.net/03_functions.html)
