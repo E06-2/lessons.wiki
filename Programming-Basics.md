@@ -9,7 +9,7 @@ The programming basics module is designed to train the participants to approach 
 
 - [Functions I](#functions-i)
 - [Data Structure](#data-structure)
-- [Fuctions II](#functions-ii)
+- [Functions II](#functions-ii)
 - [Classes](#classes)
 
 ## Functions I
