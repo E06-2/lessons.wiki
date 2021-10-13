@@ -7,10 +7,16 @@ The programming basics module is designed to train the participants to approach 
 
 # Table of Content
 
+- [Language](#language)
 - [Functions I](#functions-i)
 - [Data Structure](#data-structure)
 - [Fuctions II](#functions-ii)
 - [Classes](#classes)
+
+## Language
+
+### String Methods
+
 
 ## Functions I
 
