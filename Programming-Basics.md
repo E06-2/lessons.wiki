@@ -4,3 +4,15 @@ The programming basics module is designed to train the participants to approach 
 - Create small problem specific programs in JavaScript.
 - Understand intermediate programming concepts such as recursive functions, closures, arrays, objects and classes.
 - Identify and debug compilation, runtime and logical errors in JavaScript.
+
+# Table of Content
+
+- [Functions I](#functions-i)
+
+## Functions I
+
+## Data Structure
+
+## Functions II
+
+## Classes
