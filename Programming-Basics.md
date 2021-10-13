@@ -8,8 +8,115 @@ The programming basics module is designed to train the participants to approach 
 # Table of Content
 
 - [Functions I](#functions-i)
+- [Data Structure](#data-structure)
+- [Fuctions II](#functions-ii)
+- [Classes](#classes)
 
 ## Functions I
+
+### The call Stack
+
+### Defining a Function
+
+Functions in JS are declared, or defined with the keyword `function` followed by the name of the function. The name convention follow the same rules of variables. After the name follow a set of parenthesis, which are used to pass option parameter. The code body, or block is contained inside a set of curly brackets.
+
+```jsx
+//function declaration
+function functionName(/* arguments does here*/) {
+	//BODY 
+	// Code to run is written here
+
+	// option a return value, void if omitted
+	return "someValue"
+}
+
+//void function (doesn't have a return value.
+function sayHello() {
+	console.log("Hello, World!");
+}
+
+//Calling the function
+sayHello()
+```
+
+Now we have a `sayHello()` function that we can call it as many time as needed.
+
+### Function Parameters
+
+In the example above, the *sayHello()* function does not take any parameter or values to be used inside the function body. We can pass the arguments inside of the parenthesis.
+
+```jsx
+function sayHello(name) {
+	console.log(`Hello, ${name}!`)
+}
+
+sayHello("Martin") // print: "Hello, Martin!"
+```
+
+### Returning Values
+
+Functions can be *void*, or have a return value. The `return` keyword is used once and in the last place inside the function body. Once the function is called, the value can be stored in a variable, log to the console or used elsewhere.
+
+```jsx
+// return of type interger
+function sum(x, y) {
+	return x + y
+}
+
+const result = sum(3, 5) 
+
+console.log(result) // 8
+```
+
+### Function Expression
+
+As we can store the value of the function in a variable, we can also pass the whole function and into an value like so: 
+
+```jsx
+const sum = function (x, y) {
+	return x + y;
+}
+sum(100, 3) 
+```
+
+### Arrow Function
+
+As of 2016, there is a new and shorter way to use functions with a fat arrow `=>` instead of the keyword `function`.
+
+```jsx
+//Parenthesis must be include if no value or more than one
+const multiply = (x, y) => {
+	return x * y;
+}
+
+// parenthesis may be ommited with single value
+const square = x => {
+	return x * x
+}
+
+//When writing a single line function without curly brackets, the return values
+// is implicite
+const square = x => x * x
+
+```
+
+## Resources
+
+- [understanding basics](https://codeburst.io/javascript-functions-understanding-the-basics-207dbf42ed99)
+- [Eloquent Functions](https://eloquentjavascript.net/03_functions.html)
+- [Basics Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return)
+
+Articles
+
+- [JSTutorial](https://www.javascripttutorial.net/javascript-return-multiple-values/)
+- [Explaining functions](https://medium.com/swlh/introduction-to-javascript-basics-cf901c05ca47)
+- [Complete guide](https://js.plainenglish.io/javascript-basics-functions-44bee1c31846)
+
+Video Tutorial
+
+- [JSFunction](https://www.youtube.com/watch?v=R8SjM4DKK80)
+- [JSFunction](https://www.youtube.com/watch?v=fYbhD_KMCOg)
+- [JSFunction](https://www.youtube.com/watch?v=N8ap4k_1QEQ)
 
 ## Data Structure
 
