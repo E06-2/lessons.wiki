@@ -191,4 +191,68 @@ Video Tutorial
 
 ## Functions II
 
+### Asynchronous Programming
+
+Some functions takes time to complete, think of an API request, but it would be impractical to sit and wait for the program to finish this task so it can continue using other parts of the program. Async model allows multiple things to happens at the same time. Js cleverly places some tasks in a queue and executes the code when is ready. 
+
+One way to deal with async is to pass a second argument to a function as a *callback*. A classic example is the setTimeout() function that takes a number in milliseconds as second argument. When the time is up, the code passed as the first argument runs.
+
+```js
+/* The word "Tick" will be prited to the cosole every 
+*  1 second.
+*/
+setTimeout(()=> console.log("Tick"), 1000)
+```
+
+#### Callback
+
+In the DOM, event listener are also trigger when a condition is meet. For example when the user click a button. 
+
+```js
+<button id="btn">Click me</button>
+
+document.queryselector("#btn")
+    .addEventListener("click", function() {    
+      console.log("The button was clicked");
+});
+
+const sum = (num1,num2) => {
+   return num1+num2
+}
+const mult = (num1,num2) => {
+   return num1*num2
+}
+const calculate = (num1,num2,op){ 
+       return op(num1,num2);
+ }
+const result1 = calculate(5,6,sum);
+const result2 = calculate(2,3,mult)
+console.log(result1); // 11
+console.log(result2); // 6
+```
+
+Another scenario is when we make request to the database, or an API from the Internet. The response can takes some time. 
+
+```js
+const getUserFromAPI(callback) => {
+    // request that takes time to return
+    callback()
+}
+
+const getId= () =>{
+    console.log("Id ready to use");
+}
+
+getUserFromAPI(getId);
+```
+
+
+
+#### Resources
+
+- [MDN](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)
+- [freeCodeCamp](https://www.freecodecamp.org/news/javascript-callback-functions-what-are-callbacks-in-js-and-how-to-use-them/)
+- [callback video](https://www.youtube.com/watch?v=Nau-iEEgEoM)
+- [eloquent async](https://eloquentjavascript.net/11_async.html)
+
 ## Classes
