@@ -246,6 +246,42 @@ const getId= () =>{
 getUserFromAPI(getId);
 ```
 
+#### Promise
+
+A *Promise* is an object representing the eventual completion or failure of an asynchronous operation. Most people are consumers of already-created promises.
+
+Essentially, a promise is a returned object to which you attach callbacks, instead of passing callbacks into a function.
+
+A *Promise* is one of these three states:
+
+- *pending*: initial state, neither fulfilled nor rejected.
+- *fulfilled*: the operation was successful.
+- *rejected*: the operation failed.
+
+```js
+const myPromise = new Promise((resolve, reject) => {
+  // do thing, then…
+
+  if (/* everything worked */) {
+    resolve("See, it worked!");
+  }
+  else {
+    reject(Error("It broke"));
+  }
+});
+```
+
+To consume the returning value of a promise, we need to use `then` or `catch`, some rare occasion also `finally`.
+
+```js
+myPromise()
+    .then(
+	// code to run if everything is ok
+	 ).catch(
+	// code to run if error occors.
+	 )
+```
+
 
 
 #### Resources
@@ -253,6 +289,7 @@ getUserFromAPI(getId);
 - [MDN](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)
 - [freeCodeCamp](https://www.freecodecamp.org/news/javascript-callback-functions-what-are-callbacks-in-js-and-how-to-use-them/)
 - [callback video](https://www.youtube.com/watch?v=Nau-iEEgEoM)
+- [Promise video](https://www.youtube.com/watch?v=DHvZLI7Db8E)
 - [eloquent async](https://eloquentjavascript.net/11_async.html)
 
 ## Classes
