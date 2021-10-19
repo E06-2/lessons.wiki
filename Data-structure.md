@@ -100,6 +100,7 @@ Reference:
 - [Object clone vs reference](https://javascript.info/object-copy#:~:text=One%20of%20the%20fundamental%20differences,%E2%80%9Cas%20a%20whole%20value%E2%80%9D.)
 
 - [Higher Order Array Methods](https://dev.to/shrihankp/higher-order-array-methods-in-javascript-14e7)
+- [Array methods](https://javascript.info/destructuring-assignment )
 
 Articles
 
