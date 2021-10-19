@@ -22,7 +22,9 @@ By the end of this sub module, learners should be able to:
 
 The Object class represents a data type of JavaScript. It is used to store key values pairs collection. Nearly all objects in Js are instance of **Object** and therefore inherits many interesting properties and methods we can use [1][mdn objects].
 
-- [mdn objects]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+Reference: 
+
+[mdn objects]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
 
 
 
