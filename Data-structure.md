@@ -87,11 +87,103 @@ for (let key in bunny) {
 
 Another built in way to create an array of the keys is with `Object.keys(bunny)` and for the values with `Object.values(bunny)`. 
 
+
+
+#### Destructuring
+
+The **destructuring assignment** syntax is a JavaScript expression that makes it possible to unpack values from arrays, or properties from objects, into distinct variables.
+
+This assignment works both for objects and array. [mdn reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment). 
+
+- Array Destructuring
+
+```js
+/* Array Destructuring */
+const [firstElement, secondElement] = list;
+// is equivalent to:
+// const firstElement = list[0];
+// const secondElement = list[1];
+
+/* 
+*  Array index 0 alloated to a
+*  index 1 allocated to b
+*  remaining values allocated to rest
+*/
+let = [a, b, ...rest] = [10, 20, 30, 40, 50];
+
+console.log(a) // returns 10
+console.log(b) // returns 20
+console.log(rest) // returns an array [30, 40, 50]
+```
+
+- Object Destructuring
+
+```js
+/* Object Destructuring */
+const {key_a, key_b} = myObject;
+// is equivalent to:
+// const key_a = myObject.key_a;
+// const key_b = myObject.key_b;
+
+const user = {
+    name: "John",
+    age: 30,
+    isLoggedIn: true
+}
+const { name, age, isLoggedIn } = user;
+console.log(name) // returns "John"
+console.log(age) // returns 30
+console.log(isLoggedIn) // returns true
+
+let {a, b, ...rest} = {a: 10, b: 20, c: 30, d: 40}
+a; // 10
+b; // 20
+rest; // { c: 30, d: 40 }
+```
+
+**Combining values** of two different objects into one we could use the built in method `assign()` or we could use the newer shorter syntax with the spread operator `...` [mdn spread](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+
+```js
+// Object.assign(target, ...sources)
+const target = {name: "John", age: 30};
+const source = {last: "Smith", married: true};
+
+const combined = Object.assign(target, source);
+console.log(combined) // {name: "John", age: 30, last: "Smith", married: true}
+/*
+* warning, in the above example, 'target' was also modified
+*/
+
+/*Merging Objects*/
+const o1 = { a: 1 };
+const o2 = { b: 2 };
+const o3 = { c: 3 };
+
+const obj = Object.assign(o1, o2, o3);
+console.log(obj); // { a: 1, b: 2, c: 3 }
+console.log(o1);  // { a: 1, b: 2, c: 3 }, target object itself is changed.
+
+/* Using the spread operator */
+let obj1 = { foo: 'bar', x: 42 };
+let obj2 = { foo: 'baz', y: 13 };
+
+let clonedObj = { ...obj1 };
+// Object { foo: "bar", x: 42 }
+
+let mergedObj = { ...obj1, ...obj2 };
+// Object { foo: "baz", x: 42, y: 13 }
+
+```
+
+
+
 Reference: 
 
 [mdn objects]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object	"mdn objects"
 
 [array loop]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of	"Array loop"
+
+
 
  #### Resources
 
