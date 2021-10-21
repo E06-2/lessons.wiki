@@ -305,10 +305,77 @@ By the end of this sub module, learners should be able to:
 
 #### Resources
 
-
 |Resources      |      Internal	    |       External  	|       Articles  	|       Video Tutorial  	|
 |---	        |---	            |---		        |---		        |---		        |
 |1  	       	|   	            |[MDN JS Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)   	        	|[Complete Guide to JS Classes](https://dmitripavlutin.com/javascript-classes-complete-guide/  )               |[JS Classes Tutorial](https://www.youtube.com/watch?v=bq_jZY6Skto)                   |
 |2  	       	| 	            |[javascript Tutorial](https://www.javascripttutorial.net/es6/javascript-class/)   	        	|[Classes Prototype](https://www.digitalocean.com/community/tutorials/understanding-classes-in-javascript)               |[JS Classes Tutorial](https://www.youtube.com/watch?v=Ug4ChzopcE4)                   |
 |3 	       	| 	            |[JS Classes](https://www.samanthaming.com/tidbits/39-es6-classes/)   	        	|[Classes v8.dev](https://v8.dev/features/class-fields)               |[JS Classes Tutorial](https://www.youtube.com/watch?v=XoQKXDWbL1M)                   |
 |4 	       	| 	            |[JS Classes](https://www.mediaevent.de/javascript/class.html)   	        	|[Private field in Classes](https://www.sitepoint.com/javascript-private-class-fields/)               |[JS Classes Tutorial](https://www.youtube.com/watch?v=E64jLjKci8Y)                   |
+
+
+
+### Definition
+
+Classes are a template for creating objects. It is often analogous to a blueprint to build a house. In this case with one blueprint you can construct many houses.
+
+Classes in JavaScript are 'syntactic sugar' for prototype inheritance [mdn Inheritance](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance) already used prior to ES2015.  Every object is js has a hidden property called `Prototype`, you can see that in the console of Firefox. 
+
+In order to create a class we use the keyword `class`
+
+```js
+// class declaration
+class User {
+    // the body of a class
+};
+
+// class expression
+const User = class {
+    // the body of the class
+};
+```
+
+The class object is useful when creating an instance of it and using the methods attached to it. We already used class for example with the `Date()` object and instantiated with the `new` keyword.
+
+```js
+//instance = new Class()
+
+const myUser = new User();
+// new User() creates an instance of the User class.
+```
+
+ Our User class needs some properties and methods that we want to use and inherit. We needs first to *construct* those properties with the keyword `constructor()`
+
+```js
+// constructor(prop1, prop2,...)
+
+class Player {
+    constructor(name, level) {
+        this.name = name;
+        this.level = level;
+    }
+}
+
+// instatiate a new Player with a name and a level. 
+const jane = new User('Jane', 24) 
+```
+
+Read more about the keyword `this` here: [mdn this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this). In short, it refer to the object itself. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
