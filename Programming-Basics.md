@@ -293,3 +293,23 @@ myPromise()
 - [eloquent async](https://eloquentjavascript.net/11_async.html)
 
 ## Classes
+
+### Objectives
+
+By the end of this sub module, learners should be able to:
+- Understand scope and state in relation to objects and explain the `this` and `new` keywords in that context
+- Declare and write classes in JavaScript to produce objects of the same structure
+- Compare between a static class and an instance in JavaScript
+- Understand basic algorithm complexity and its relation to data structures
+
+
+### Resources
+
+The following section contains material to use during the lectures and to share with the class:
+
+|Resources      |      Internal	    |       External  	|       Articles  	|       Video Tutorial  	|
+|---	        |---	            |---		        |---		        |---		        |
+|1  	       	|[Live Coding Examples](https://github.com/DigitalCareerInstitute/web-dev-v3-livecoding/tree/master/C_Programming-Basics/06_Classes)   	            |[MDN JS Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)   	        	|[Complete Guide to JS Classes](https://dmitripavlutin.com/javascript-classes-complete-guide/  )               |[JS Classes Tutorial](https://www.youtube.com/watch?v=bq_jZY6Skto)                   |
+|2  	       	| 	            |[javascript Tutorial](https://www.javascripttutorial.net/es6/javascript-class/)   	        	|[Classes Prototype](https://www.digitalocean.com/community/tutorials/understanding-classes-in-javascript)               |[JS Classes Tutorial](https://www.youtube.com/watch?v=Ug4ChzopcE4)                   |
+|3 	       	| 	            |[JS Classes](https://www.samanthaming.com/tidbits/39-es6-classes/)   	        	|[Classes v8.dev](https://v8.dev/features/class-fields)               |[JS Classes Tutorial](https://www.youtube.com/watch?v=XoQKXDWbL1M)                   |
+|4 	       	| 	            |[JS Classes](https://www.mediaevent.de/javascript/class.html)   	        	|[Private field in Classes](https://www.sitepoint.com/javascript-private-class-fields/)               |[JS Classes Tutorial](https://www.youtube.com/watch?v=E64jLjKci8Y)                   |
