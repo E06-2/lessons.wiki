@@ -303,9 +303,8 @@ By the end of this sub module, learners should be able to:
 - Understand basic algorithm complexity and its relation to data structures
 
 
-### Resources
+#### Resources
 
-The following section contains material to use during the lectures and to share with the class:
 
 |Resources      |      Internal	    |       External  	|       Articles  	|       Video Tutorial  	|
 |---	        |---	            |---		        |---		        |---		        |
