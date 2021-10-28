@@ -80,6 +80,58 @@ For the full list of Strings methods check the mozilla documentation.
 - [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 - [26 strings methods](https://betterprogramming.pub/26-string-methods-in-javascript-6957500cf03f)
 
+#### Regular Expression
+
+RegExp are pattern used to match pattern in strings. It is not just a feature of JS, but used in many different place. It can be simple char like /abc/ or with special char /ab*c/. 
+
+Js strings methods that use RegExp:
+
+- exec()
+- test()
+- match()
+- matchAll()
+- replace()
+- replaceAll()
+- search()
+- split()
+
+Creating an RegExp can e either literal or calling the constructor of [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
+
+```js
+// literal
+let re = /abc/;
+
+// Using the constructor
+let re = new RegExp('abc');
+```
+
+##### Assertions
+
+Assertions include boundaries, which indicate the beginnings and endings of lines and words, and other patterns indicating in some way that a  match is possible (including look-ahead, look-behind, and conditional  expressions).
+
+- ^  -->  Match the beginning of input  / ^A/ eg Anna. 
+- $ --> match end of input /t$/ eg. eat
+- \b --> word boundary, such as between a letter and spaces.
+- \B --> non word boundary.
+
+##### Character classes
+
+Used to tell difference of chars, such as, letters and digits.
+
+- .  --> Matches any single character *except* line terminators
+-  \d  --> any digit 0-9   /\d/ or /[0-9]/
+- \D  --> any non digit char  /\D/ or /[ ^0-9]/
+- \w --> any alphanumerical char including underscore equivalent to / [A-Za-z0-9_] /
+- \W --> any non alphanumerical equivalent [ ^A-Za-z0-9_]
+- \s and \S --> match white space and non white space
+
+##### Groups and ranges
+
+- x|y --> matches 'x' or 'y' eg /apples|oranges/
+- [ a - z ] --> matches a range from a to z lowercase
+- [ ^a - z ] --> does not matches a range from a to z lowercase
+- ( foo ) --> Matches 'foo' and remembers the match.
+
 
 ## Functions I
 
