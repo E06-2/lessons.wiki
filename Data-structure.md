@@ -14,9 +14,102 @@ By the end of this sub module, learners should be able to:
 
 ### Table of content
 
+- [Array](#array)
 - [Objects](#objects)
 
+### Array
 
+Working with data set, Js provides an *list-like object* called **Array**. The content and length of an array is not fixed. We can modify create methods and function to work with it or use the many methods already given to us. [Array mdn](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+
+Items of the array cannot be indexed with strings, we must use integers. So each member of the array is associated with an index starting from *zero*. 
+
+```js
+// Creating an Array.
+let fruits = ["Banana", "Apple", "Orange"];
+
+// Access an item with the index position
+let first = fruits[0]; // asign "Banana" to the variable first.
+
+//Loop over an array for_of
+for (let fruit of fruits){
+    console.log(fruit) 
+}
+// Loop over DOM collection
+const articleParagraphs = document.querySelectorAll('article > p');
+
+for (const paragraph of articleParagraphs) {
+  paragraph.classList.add('read');
+}
+
+//Loop over with forEach()
+fruits.forEach(function(item, index, array) {
+  console.log(item, index)
+})
+// Banana 0
+// Apple 1
+// Orange 2
+```
+
+#### Basic Array methods
+
+The Class **Array** offers us a ton of method that an instance of array inherits. Some are for reading and other are for modifying it.
+
+```js
+// Reading the length of the array
+let length = fruits.length // 3
+
+// Adding item to the end with push()
+fruits.push("Pear") // ["Banana", "Apple", "Orange", "Pear"]
+
+// Removing item from the end with pop()
+fruits.pop() // ["Banana", "Apple", "Orange"]
+
+// Adding item to the beginning with unshift()
+fruits.unshift("Pear") // ["Pear", "Banana", "Apple", "Orange"]
+
+// Removing item from the beginning with shift()
+fruits.unshift() // ["Banana", "Apple", "Orange"]
+
+//Finding the index of an Item with indexOf()
+let pos = fruits.indexOf('Apple') // 1
+
+//Remove an item by index position
+let removedItem = fruits.splice(pos, 1) // ["Banana", "Orange"];
+
+//copy an Array with slice()
+let shallowCopy = fruits.slice(); 
+```
+
+#### Advanced methods
+
+More complexes methods are slowly being introduced to language, you are obviously free to create your own, or use the ones already provided.
+
+```js
+const numbers = [1, 2, 3, 4, 5, 6];
+
+// Filter an array based on condition
+//filter((element, index, array) => { ... } )
+let evenNumbers = numbers.filter((num) => num % 2 === 0 );
+
+// The sum of items with reduce()
+//reduce((previousValue, currentValue, currentIndex, array) => { ... }, initialValue)
+let sum = numbers.reduce((prev, curr) => prev + curr, 0)
+
+//sorting an array with sort()
+//sort((firstEl, secondEl) => { ... } )
+let reversed = numbers.sort((a, b) => a - b)
+
+//loop over each item returning a value 
+// map((element, index, array) => { ... })
+let double = numbers.map(x => x * 2)
+// [2, 4, 6, 8, 10, 12]
+
+//Since map builds a new array, using it when you aren't using the returned array is an anti-pattern; use forEach or for...of instead.
+
+
+```
+
+  
 
 ### Objects
 
