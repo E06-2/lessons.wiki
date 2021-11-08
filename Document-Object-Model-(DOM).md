@@ -39,3 +39,117 @@ By the end of this sub module, learners should be able to:
   2. [Intro to DOM](https://www.youtube.com/watch?v=8-q21K0w2WE)
   3. [Event delegation](https://www.youtube.com/watch?v=pKzf80F3O0U&list=PLVvjrrRCBy2JS8__NYlhPeaoNz2p1aPEN&index=26)
 
+## DOM and JavaScript
+
+The DOM is not part of JavaScript, but instead belongs to the Web API. Js uses the DOM to to access the document and its elements. It can be accessed and manipulated with the programming language.
+
+The DOM is often referred to as **DOM tree**, and consists of a tree of objects called **nodes**.
+
+To start using and modifying the DOM, we have to first create an `<script>` inline or as a separate file.
+
+```html
+<!-- Not recommended to mix html structure with script-->
+<body onload="console.log('Welcome to my home page!');">
+    
+ <!-- Better to add as a separate file-->
+ <script src="./js/script.js"></script>
+```
+
+### Accessing elements in the DOM
+
+| Gets              | syntax | Method                   |
+| ----------------- | ------ | ------------------------ |
+| ID                | #title | getElementById()         |
+| Class             | .nav   | getElementsByClassName() |
+| Tag               | div    | getElementsByTagname()   |
+| Selector (Single) |        | querrySelector()         |
+| Selector (all)    |        | querrySelectorAll()      |
+
+
+
+### Event Handlers and Event Listeners
+
+An *event handler* is a Js function that runs when an event fires. Common events are: **Mouse** (click, dbclick, mouseeneter, mouseleave), **Form** (submit, focus, blur) **Keyboard Events** (keydown, keypress) and many more. 
+
+Event listeners watch for an event on an element, instead of assigning the event directly to a property on the element, we’ll use the `addEventListener()` method to listen for the event. It takes two parameters, the event to listen and the callback function.
+
+```js
+const btn = document.getElementById('#button');
+btn.addEventListener('click', (event) => {
+   // code to execute when button is clicked
+   console.log("button was clicked: ", event)
+});
+```
+
+**Event Objects** 
+
+The `Event` object consists of properties and methods that all events can access. It is passed through a listener function as a parameter. It is typically written as `event` or `e`.  From here we can access a whole lot of information related to the element, for example the key pressed, the text inside. One of the most common is the target, `event.target`.
+
+### Bubbling - Event propagation
+
+When an event happens on an element, it first runs the handlers on it, then on its parent, then all the way up on other ancestors.
+
+If we have 3 nested elements `FORM > DIV > P` if we click on the `<p>` elements, this click function is the propagated up the hierarchy. 
+
+```html
+<form onclick="alert('form')">FORM
+  <div onclick="alert('div')">DIV
+    <p onclick="alert('p')">P</p>
+  </div>
+</form>
+```
+
+In the above example, clicking on the `form` will run only one function, however clicking on the `p` element will run all 3 functions (the event.target is still the `p`)
+
+### Event Delegation
+
+We can leverage the concept of event bubble and propagation to write less code and make our web page more dynamic with *Event Delegation*. 
+
+The idea of event delegation is simple. Instead of attaching the event listeners directly to the buttons, you *delegate* listening to the parent `<div id="buttons">`. When a button is clicked, the listener of the parent element catches the *bubbling event* (recall the event propagation?).
+
+```html
+<div id="buttons"> <!-- Step 1 -->
+  <button class="buttonClass">Click me</button>
+  <button class="buttonClass">Click me</button>
+  <button class="buttonClass">Click me</button>
+</div>
+<script>
+  document.getElementById('buttons')
+    .addEventListener('click', event => { // Step 2
+      if (event.target.className === 'buttonClass') { // Step 3
+        console.log('Click!');
+      }
+    });
+</script>
+```
+
+ Another approach to solve the above code would be to target all the `buttonClass` and add event listeners using a for loop. The problem would be if we later add new items with the same class, we would've also the need to attach a new event listener to it. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
