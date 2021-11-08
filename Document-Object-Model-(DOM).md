@@ -124,32 +124,3 @@ The idea of event delegation is simple. Instead of attaching the event listeners
 ```
 
  Another approach to solve the above code would be to target all the `buttonClass` and add event listeners using a for loop. The problem would be if we later add new items with the same class, we would've also the need to attach a new event listener to it. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
