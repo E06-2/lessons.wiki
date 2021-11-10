@@ -1,6 +1,9 @@
-# Document Object Model (DOM)
+# Single Page Application
 
-##  Overview
+
+## Document Object Model (DOM)
+
+###  Overview
 
 The built in DOM apis in the browser is the first stepping stone in creating a truly dynamic experience. In this sub module, the learners will be acquainted with writing JavaScript for the browser environment, and use it to explore and manipulate the document structure. Making the web interactive, requires us to attach functionality and react to actions the user might perform on our page.
 
@@ -15,7 +18,7 @@ By the end of this sub module, learners should be able to:
 - Use event delegation techniques to optimize the user experience
 - Identify resources for further information on the DOM api
 
-## Resources
+### Resources
 
 - Documentation
   1. [mdn intro](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction)
@@ -39,7 +42,7 @@ By the end of this sub module, learners should be able to:
   2. [Intro to DOM](https://www.youtube.com/watch?v=8-q21K0w2WE)
   3. [Event delegation](https://www.youtube.com/watch?v=pKzf80F3O0U&list=PLVvjrrRCBy2JS8__NYlhPeaoNz2p1aPEN&index=26)
 
-## DOM and JavaScript
+### DOM and JavaScript
 
 The DOM is not part of JavaScript, but instead belongs to the Web API. Js uses the DOM to to access the document and its elements. It can be accessed and manipulated with the programming language.
 
@@ -55,7 +58,7 @@ To start using and modifying the DOM, we have to first create an `<script>` inli
  <script src="./js/script.js"></script>
 ```
 
-### Accessing elements in the DOM
+#### Accessing elements in the DOM
 
 | Gets              | syntax | Method                   |
 | ----------------- | ------ | ------------------------ |
@@ -67,7 +70,7 @@ To start using and modifying the DOM, we have to first create an `<script>` inli
 
 
 
-### Event Handlers and Event Listeners
+#### Event Handlers and Event Listeners
 
 An *event handler* is a Js function that runs when an event fires. Common events are: **Mouse** (click, dbclick, mouseeneter, mouseleave), **Form** (submit, focus, blur) **Keyboard Events** (keydown, keypress) and many more. 
 
@@ -85,7 +88,7 @@ btn.addEventListener('click', (event) => {
 
 The `Event` object consists of properties and methods that all events can access. It is passed through a listener function as a parameter. It is typically written as `event` or `e`.  From here we can access a whole lot of information related to the element, for example the key pressed, the text inside. One of the most common is the target, `event.target`.
 
-### Bubbling - Event propagation
+#### Bubbling - Event propagation
 
 When an event happens on an element, it first runs the handlers on it, then on its parent, then all the way up on other ancestors.
 
@@ -101,7 +104,7 @@ If we have 3 nested elements `FORM > DIV > P` if we click on the `<p>` elements,
 
 In the above example, clicking on the `form` will run only one function, however clicking on the `p` element will run all 3 functions (the event.target is still the `p`)
 
-### Event Delegation
+#### Event Delegation
 
 We can leverage the concept of event bubble and propagation to write less code and make our web page more dynamic with *Event Delegation*. 
 
