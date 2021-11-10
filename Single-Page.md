@@ -136,3 +136,30 @@ The idea of event delegation is simple. Instead of attaching the event listeners
 
 ## Local Storage
 
+- Web storage objects `localStorage` and `sessionStorage` allow to save key/value pairs in the browser.
+- `localStorage` data persist even after a browser restart. Wheres `sessionStorage` data only survive after a page refresh, but is lost if you close your browser.
+
+Methods related to this object:
+
+- `setItem(key, value)` – store key/value pair.
+- `getItem(key)` – get the value by key.
+- `removeItem(key)` – remove the key with its value.
+- `clear()` – delete everything.
+- `key(index)` – get the key on a given position.
+- `length` – the number of stored items.
+
+Object-like access
+
+- //set key -> localStorage.test = 2
+- // get key -> localStorage.test
+
+**Strings only** : the key value pair must 
+
+- The keys and the values stored with `localStorage` are *always* in the UTF-16 [`DOMString`](https://developer.mozilla.org/en-US/docs/Web/API/DOMString) format, which uses two bytes per character. As with objects, integer keys are automatically converted to strings.
+
+### Resources
+
+- [complete guide](https://blog.logrocket.com/localstorage-javascript-complete-guide/)
+- [localStorage mdn](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+- [Tania Guide](https://www.taniarascia.com/how-to-use-local-storage-with-javascript/)
+
