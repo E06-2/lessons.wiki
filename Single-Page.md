@@ -5,7 +5,7 @@
 ### Table of content
 
 - [DOM](#document-object-model-dom)
-- [Local Storage](#local-stora)
+- [Local Storage](#local-storage)
 
 ## Document Object Model (DOM)
 
