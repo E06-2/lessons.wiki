@@ -1,8 +1,12 @@
-The programming basics module is designed to train the participants to approach various logical problems and develop problem solving skills and tools, as well as teach them the basics of programming and debugging from the ground up. By the end of this module a participant should be able to:
+The programming basics module is designed to train the participants to approach
+various logical problems and develop problem solving skills and tools, as well
+as teach them the basics of programming and debugging from the ground up. By the
+end of this module a participant should be able to:
 
 - Identify common logical problem patterns and solve them by writing algorithms.
 - Create small problem specific programs in JavaScript.
-- Understand intermediate programming concepts such as recursive functions, closures, arrays, objects and classes.
+- Understand intermediate programming concepts such as recursive functions,
+  closures, arrays, objects and classes.
 - Identify and debug compilation, runtime and logical errors in JavaScript.
 
 # Table of Content
@@ -17,7 +21,9 @@ The programming basics module is designed to train the participants to approach 
 
 ### String Methods
 
-In JavaScript when we create a string, we can start using the built-in methods of the object `String`, such as finding the length of a text string, joining, splinting and many more.
+In JavaScript when we create a string, we can start using the built-in methods
+of the object `String`, such as finding the length of a text string, joining,
+splinting and many more.
 
 #### Length of the String
 
@@ -28,11 +34,14 @@ let str = "Hello!"
 str.length; // returns 5
 ```
 
-In the above example, the variable `str` is of type string and contains 5 characters. In a way, strings are similar to array, or strings are a "collection of characters".
+In the above example, the variable `str` is of type string and contains 5
+characters. In a way, strings are similar to array, or strings are a "collection
+of characters".
 
 #### Retrieving char from index
 
-To get a specific character from a string we use the **square bracket notation**, similar to the array, and pass the index of the char.
+To get a specific character from a string we use the **square bracket
+notation**, similar to the array, and pass the index of the char.
 
 ```js
 str[0]; // returns "H"
@@ -40,15 +49,18 @@ str[0]; // returns "H"
 str[str.length - 1] // returns "o" -> the last index.
 ```
 
-We could also do the reverse and search for a char in the text, and get the index as a return.
+We could also do the reverse and search for a char in the text, and get the
+index as a return.
 
 ```
 str.indexOf("e") // returns 1
 ```
 
-The above code searches for the char "e" inside the world "hello" and returns the index of the first occurrence, in this case 1.  
+The above code searches for the char "e" inside the world "hello" and returns
+the index of the first occurrence, in this case 1.  
 
-To remove a substring from a text, the method `slice` is very useful. It accepts two arguments, the starting index and optional end index.
+To remove a substring from a text, the method `slice` is very useful. It accepts
+two arguments, the starting index and optional end index.
 
 ```js
 str.slice(2) // returns "llo!"
@@ -58,7 +70,8 @@ str.slice(1, 3) // returns "el" from 1 up to, but not included, 3
 
 #### changing case
 
-Two methods for changing case is `toLowerCae()` and `toUpperCase()`. Useful to normalize user input to store a in a database.
+Two methods for changing case is `toLowerCae()` and `toUpperCase()`. Useful to
+normalize user input to store a in a database.
 
 ```js
 str.toLowerCase() // returns "hello!"
@@ -67,7 +80,9 @@ str.toUpperCase() // returns "HELLO!"
 
 #### Updating parts of a string
 
-To replace part a string to something else with `replace()` method can be very powerful and complex using regular expression. For now a simple example is just by using a substring like so:
+To replace part a string to something else with `replace()` method can be very
+powerful and complex using regular expression. For now a simple example is just
+by using a substring like so:
 
 ```js
 str.replace("!", "?") // returns "Hello?"
@@ -82,7 +97,9 @@ For the full list of Strings methods check the mozilla documentation.
 
 #### Regular Expression
 
-RegExp are pattern used to match pattern in strings. It is not just a feature of JS, but used in many different place. It can be simple char like /abc/ or with special char /ab*c/. 
+RegExp are pattern used to match pattern in strings. It is not just a feature of
+JS, but used in many different place. It can be simple char like /abc/ or with
+special char /ab?c/. 
 
 Js strings methods that use RegExp:
 
@@ -95,7 +112,8 @@ Js strings methods that use RegExp:
 - search()
 - split()
 
-Creating an RegExp can e either literal or calling the constructor of [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
+Creating an RegExp can e either literal or calling the constructor of
+[RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
 
 ```js
 // literal
@@ -107,7 +125,9 @@ let re = new RegExp('abc');
 
 ##### Assertions
 
-Assertions include boundaries, which indicate the beginnings and endings of lines and words, and other patterns indicating in some way that a  match is possible (including look-ahead, look-behind, and conditional  expressions).
+Assertions include boundaries, which indicate the beginnings and endings of
+lines and words, and other patterns indicating in some way that a  match is
+possible (including look-ahead, look-behind, and conditional  expressions).
 
 - ^  -->  Match the beginning of input  / ^A/ eg Anna. 
 - $ --> match end of input /t$/ eg. eat
@@ -139,7 +159,11 @@ Used to tell difference of chars, such as, letters and digits.
 
 ### Defining a Function
 
-Functions in JS are declared, or defined with the keyword `function` followed by the name of the function. The name convention follow the same rules of variables. After the name follow a set of parenthesis, which are used to pass option parameter. The code body, or block is contained inside a set of curly brackets.
+Functions in JS are declared, or defined with the keyword `function` followed by
+the name of the function. The name convention follow the same rules of
+variables. After the name follow a set of parenthesis, which are used to pass
+option parameter. The code body, or block is contained inside a set of curly
+brackets.
 
 ```jsx
 //function declaration
@@ -164,19 +188,20 @@ Now we have a `sayHello()` function that we can call it as many time as needed.
 
 ### Function Parameters
 
-In the example above, the *sayHello()* function does not take any parameter or values to be used inside the function body. We can pass the arguments inside of the parenthesis.
+In the example above, the *sayHello()* function does not take any parameter or
+values to be used inside the function body. We can pass the arguments inside of
+the parenthesis.
 
-```jsx
-function sayHello(name) {
-	console.log(`Hello, ${name}!`)
-}
+```jsx function sayHello(name) { console.log(`Hello, ${name}!`) }
 
-sayHello("Martin") // print: "Hello, Martin!"
-```
+sayHello("Martin") // print: "Hello, Martin!" ```
 
 ### Returning Values
 
-Functions can be *void*, or have a return value. The `return` keyword is used once and in the last place inside the function body. Once the function is called, the value can be stored in a variable, log to the console or used elsewhere.
+Functions can be *void*, or have a return value. The `return` keyword is used
+once and in the last place inside the function body. Once the function is
+called, the value can be stored in a variable, log to the console or used
+elsewhere.
 
 ```jsx
 // return of type interger
@@ -191,7 +216,8 @@ console.log(result) // 8
 
 ### Function Expression
 
-As we can store the value of the function in a variable, we can also pass the whole function and into an value like so: 
+As we can store the value of the function in a variable, we can also pass the
+whole function and into an value like so: 
 
 ```jsx
 const sum = function (x, y) {
@@ -202,7 +228,8 @@ sum(100, 3)
 
 ### Arrow Function
 
-As of 2016, there is a new and shorter way to use functions with a fat arrow `=>` instead of the keyword `function`.
+As of 2016, there is a new and shorter way to use functions with a fat arrow
+`=>` instead of the keyword `function`.
 
 ```jsx
 //Parenthesis must be include if no value or more than one
@@ -245,9 +272,14 @@ Video Tutorial
 
 ### Asynchronous Programming
 
-Some functions takes time to complete, think of an API request, but it would be impractical to sit and wait for the program to finish this task so it can continue using other parts of the program. Async model allows multiple things to happens at the same time. Js cleverly places some tasks in a queue and executes the code when is ready. 
-
-One way to deal with async is to pass a second argument to a function as a *callback*. A classic example is the setTimeout() function that takes a number in milliseconds as second argument. When the time is up, the code passed as the first argument runs.
+Some functions takes time to complete, think of an API request, but it would be
+impractical to sit and wait for the program to finish this task so it can
+continue using other parts of the program. Async model allows multiple things to
+happens at the same time. Js cleverly places some tasks in a queue and executes
+the code when is ready.  One way to deal with async is to pass a second argument
+to a function as a *callback*. A classic example is the setTimeout() function
+that takes a number in milliseconds as second argument. When the time is up, the
+code passed as the first argument runs.
 
 ```js
 /* The word "Tick" will be prited to the cosole every 
@@ -258,7 +290,8 @@ setTimeout(()=> console.log("Tick"), 1000)
 
 #### Callback
 
-In the DOM, event listener are also trigger when a condition is meet. For example when the user click a button. 
+In the DOM, event listener are also trigger when a condition is meet. For
+example when the user click a button. 
 
 ```js
 <button id="btn">Click me</button>
@@ -283,7 +316,8 @@ console.log(result1); // 11
 console.log(result2); // 6
 ```
 
-Another scenario is when we make request to the database, or an API from the Internet. The response can takes some time. 
+Another scenario is when we make request to the database, or an API from the
+Internet. The response can takes some time. 
 
 ```js
 const getUserFromAPI(callback) => {
@@ -300,9 +334,11 @@ getUserFromAPI(getId);
 
 #### Promise
 
-A *Promise* is an object representing the eventual completion or failure of an asynchronous operation. Most people are consumers of already-created promises.
+A *Promise* is an object representing the eventual completion or failure of an
+asynchronous operation. Most people are consumers of already-created promises.
 
-Essentially, a promise is a returned object to which you attach callbacks, instead of passing callbacks into a function.
+Essentially, a promise is a returned object to which you attach callbacks,
+instead of passing callbacks into a function.
 
 A *Promise* is one of these three states:
 
@@ -323,7 +359,8 @@ const myPromise = new Promise((resolve, reject) => {
 });
 ```
 
-To consume the returning value of a promise, we need to use `then` or `catch`, some rare occasion also `finally`.
+To consume the returning value of a promise, we need to use `then` or `catch`,
+some rare occasion also `finally`.
 
 ```js
 myPromise()
@@ -349,8 +386,10 @@ myPromise()
 ### Objectives
 
 By the end of this sub module, learners should be able to:
-- Understand scope and state in relation to objects and explain the `this` and `new` keywords in that context
-- Declare and write classes in JavaScript to produce objects of the same structure
+- Understand scope and state in relation to objects and explain the `this` and
+  `new` keywords in that context
+- Declare and write classes in JavaScript to produce objects of the same
+  structure
 - Compare between a static class and an instance in JavaScript
 - Understand basic algorithm complexity and its relation to data structures
 
@@ -368,9 +407,14 @@ By the end of this sub module, learners should be able to:
 
 ### Definition
 
-Classes are a template for creating objects. It is often analogous to a blueprint to build a house. In this case with one blueprint you can construct many houses.
+Classes are a template for creating objects. It is often analogous to a
+blueprint to build a house. In this case with one blueprint you can construct
+many houses.
 
-Classes in JavaScript are 'syntactic sugar' for prototype inheritance [mdn Inheritance](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance) already used prior to ES2015.  Every object is js has a hidden property called `Prototype`, you can see that in the console of Firefox. 
+Classes in JavaScript are 'syntactic sugar' for prototype inheritance [mdn
+Inheritance](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance)
+already used prior to ES2015.  Every object is js has a hidden property called
+`Prototype`, you can see that in the console of Firefox. 
 
 In order to create a class we use the keyword `class`
 
@@ -386,7 +430,9 @@ const User = class {
 };
 ```
 
-The class object is useful when creating an instance of it and using the methods attached to it. We already used class for example with the `Date()` object and instantiated with the `new` keyword.
+The class object is useful when creating an instance of it and using the methods
+attached to it. We already used class for example with the `Date()` object and
+instantiated with the `new` keyword.
 
 ```js
 //instance = new Class()
@@ -395,7 +441,9 @@ const myUser = new User();
 // new User() creates an instance of the User class.
 ```
 
- Our User class needs some properties and methods that we want to use and inherit. We needs first to *construct* those properties with the keyword `constructor()`
+ Our User class needs some properties and methods that we want to use and
+ inherit. We needs first to *construct* those properties with the keyword
+ `constructor()`
 
 ```js
 // constructor(prop1, prop2,...)
@@ -411,23 +459,6 @@ class Player {
 const jane = new User('Jane', 24) 
 ```
 
-Read more about the keyword `this` here: [mdn this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this). In short, it refer to the object itself. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Read more about the keyword `this` here: [mdn
+this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this).
+In short, it refer to the object itself. 
