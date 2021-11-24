@@ -1,0 +1,132 @@
+# React.js - Single Page Application
+
+### Schedule and outcome (24.11.2021 - 10.02.2022 )
+
+24.11 – 25.11 Week one
+
+- Intro to React
+- Create a React App
+- Boilerplate
+- First SPA
+
+29.11 – 02.12 Week two
+
+- Nested SPA
+- Props
+- React Tree structure, passing props
+
+06.12 – 09.12 Week three
+
+- Intro to state, React dev tools, useState
+- State input
+- Counter
+- Toggle conditionals
+- Conditional styling
+- Function calls
+
+13.12 – 16.12 Week four
+
+- Inputs – forms, Drop down list, Radio buttons, checkboxes, multiple 
+  checkboxes 
+
+- useEffect – Once, on a state change, cleanup function
+
+- useRef
+
+20.12 – 21.12 Week five, short week before Christmas break
+
+- Small project
+
+03.01.2022 – 06.01 Week six
+
+- Context API
+- Refactor and or Project
+- useReducer
+- Context API and useReducer
+- Refactor above project to use useReducer
+
+10.01 – 13.01 Week seven
+
+- Custom hooks
+- Simple Todo App
+- Project
+- Intersection Observer, basic intro (A nice to know, not part of React)
+
+17.01 – 20.01 Week eight
+
+- Complex Todo App
+- Project – use of context, custom hooks, useReducer
+
+24.01 – 27.01 Week nine
+
+- React Router Dom
+- First Router
+- Passing route parameters and state
+- Route Navigation
+- Conditional navigation
+- Simple page authorization
+- Ecommerce Project
+
+31.01 – 03.02 Week ten
+
+- Vercel deployment, Private Hosting deployment
+- Final module SPA project
+
+07.02 – 09.02 Week eleven
+
+- Final module SPA project
+- Presentations
+
+## Boilerplate
+
+What is single page application and why we need it
+
+### Objectives
+
+By the end of this sub module, learners should be able to:
+
+- Define and explain the uses of a Single Page Application
+- Explain the MVC acronym with emphasis on a Single Page Application as the View layer
+- Understand key feature of React and at its ecosystem
+- Use Create React App to quickly start a React application project
+- Use React Dev Tools to inspect a simple React application
+
+### Resources 
+
+- [How React Works - fcc](https://www.freecodecamp.org/news/react-under-the-hood/)
+- [What is JSX](https://reactjs.org/docs/introducing-jsx.html)
+
+Articles
+
+- [Key Concepts](https://levelup.gitconnected.com/new-to-react-you-need-to-understand-these-key-concepts-before-anything-else-2247efc1eaac)
+- [Basic Use of JSX](https://medium.com/@latoyazamill/understanding-the-basics-of-using-jsx-with-react-7d5d78174d4b)
+- [React Overview - Tania](https://www.taniarascia.com/getting-started-with-react/)
+
+Videos
+
+- [React Intro](https://www.youtube.com/watch?v=JPT3bFIwJYA)
+- [JSX](https://www.youtube.com/watch?v=7fPXI_MnBOY)
+
+### Framework
+MVC Concepts: V is for View (Brief Definition).
+
+The **Model View Controller** (MVC) design pattern specifies that application consist of a data model, presentation of the information and the control information.
+
+We are now start working with React, and that fits our *View* in the MVC model.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
