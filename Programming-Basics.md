@@ -192,9 +192,10 @@ In the example above, the *sayHello()* function does not take any parameter or
 values to be used inside the function body. We can pass the arguments inside of
 the parenthesis.
 
-```jsx function sayHello(name) { console.log(`Hello, ${name}!`) }
-
-sayHello("Martin") // print: "Hello, Martin!" ```
+```jsx 
+function sayHello(name) { console.log(`Hello, ${name}!`) }
+sayHello("Martin") // print: "Hello, Martin!" 
+```
 
 ### Returning Values
 
