@@ -122,5 +122,43 @@ The most attractive concept of the MVC pattern is separation of concerns.
 
 Modern web applications are very complex, and making a change can sometimes be a big headache.
 
+### React starting point
+
+To create a new project we can use the short cut provided with the *create react*:
+
+```shell
+# create a new app inside the folder 'my-app'
+npx create-react-app my-app
+```
+
+The above command uses a whole bunch of code that we don't need and therefore will need to clean up. The next one is a cleaner boiler starting point from Joe.
+
+```shell
+# boiler plate version from joey
+mkdir my-app
+cd my-app
+npx create-react-app . --template joey 
+```
+
+In the second example the project folder was created before calling the command.
+
+Once with the project created, to run the server we need to open the terminal run the command `npm start`. To kill the running server use `ctr-c`; that is - control followed by c. 
+
+React runs a server *usually* on port 3000. On your browser navigate to `http://localhost:3000/`. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
