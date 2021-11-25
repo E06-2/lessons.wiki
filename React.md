@@ -146,19 +146,38 @@ Once with the project created, to run the server we need to open the terminal ru
 
 React runs a server *usually* on port 3000. On your browser navigate to `http://localhost:3000/`. 
 
+### JSX
 
+The concept of JavaScript mixed with HTML (in our case the 'X', stands for XML) is the *language* of React. It is also just a syntactic sugar for creating specific JavaScript objects. Read more [here](https://reactjs.org/docs/introducing-jsx.html).
 
+When we write:
 
+```jsx
+const title = <h1>Hello World</h1>
+```
 
+is the same as: 
 
+```jsx
+const tag = React.createElement("h1", {}, "Hello World")
+```
 
+Clearly our browser cannot read or understand something other than Js, for that the create react command includes a library called **babel** in its dependences that translate the code to a more browser friendlier way [link to babel](https://babeljs.io/).
 
+What is great about the jsx, is that we can easily embed Js with html and create dynamic content, keeping our project smaller and more organized. 
 
+To use js with the curly bracket `{}`. Anything you pass inside is valid js.
 
-
-
-
-
-
-
-
+```jsx
+// using varibles 
+const userName = 'John Doe'
+const element = <h1>My name is: {userName}</h1>
+      
+//Using functions
+const formatName = (user) => user.name + " " + user.last
+const element = (
+  <h1>
+    Hello, {formatName(user)}!
+  </h1>
+);
+```
