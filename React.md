@@ -114,6 +114,7 @@ The **Model View Controller** (MVC) design pattern specifies that application co
 
 We are now start working with React, and that fits our *View* in the MVC model.
 
+![MVC Pattern](https://github.com/E06-2/lessons/blob/master/wiki_images/mvc.png)
 
 
 
