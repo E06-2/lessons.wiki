@@ -116,18 +116,11 @@ We are now start working with React, and that fits our *View* in the MVC model.
 
 ![MVC Pattern](https://github.com/E06-2/lessons/blob/master/wiki_images/mvc.png)
 
+As we can see from the image the code base is separated in different components. The view's job is to decide what the user will see on their screen, and how. And here is where we use the `getElements` and `createElements` are used. Fetching data is the job for the controller. 
 
+The most attractive concept of the MVC pattern is separation of concerns.
 
-
-
-
-
-
-
-
-
-
-
+Modern web applications are very complex, and making a change can sometimes be a big headache.
 
 
 
