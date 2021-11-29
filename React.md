@@ -181,3 +181,59 @@ const element = (
   </h1>
 );
 ```
+
+### Components and Props 
+
+It what makes it possible to break down the code base in smaller and independent  UI, that can be reused. 
+
+Components are like JavaScript functions that accept arguments, called **props** in React, and return React elements.
+
+```jsx
+/**
+* Passing variable down to child components
+*/
+const App () => {
+    const name = "Jane"
+    return <Header data={name}/>
+}
+
+/**
+* props, short for property can be received in this way
+*/
+const Header = (props) => {
+    return <h1>Hello, {props.name}</h1>
+}
+```
+
+For more information on components and props, check the:
+
+- [react doc](https://reactjs.org/docs/components-and-props.html#gatsby-focus-wrapper).
+- [Understanding React Components](https://medium.com/the-andela-way/understanding-react-components-37f841c1f3bb)
+- [video](https://www.youtube.com/watch?v=Y2hgEGPzTZY)
+
+### State
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
