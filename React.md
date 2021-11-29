@@ -213,9 +213,43 @@ For more information on components and props, check the:
 
 ### State
 
+We will be using the newer version of react for handling state management in function components called hooks.
 
+Previously in class components you would use the state object and have to be careful with the lifecycle of your application.
 
+- [State and Lifecycle](https://reactjs.org/docs/state-and-lifecycle.html)
+- [lifecycle diagram](https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/)
 
+You would need o worry about React functions that deal with rendering data `componentDidMount()` and freeing up resource with `componentWillUnmount()`. 
+
+In order to use the state without writing a class component, React introduced Hooks that you need to import.  
+
+```jsx
+/* import useState hook from React*/
+import React, { useState } from 'react'
+
+const Count = () => {
+    /*
+    * useState gives us an Array with two values.
+    * 0 index is the initial state (here set to 0)
+    * 1 index is a function that update the state
+    */
+    const [count, setCount] = useState(0);
+    
+    const handleClick = () => setCount(count + 1)
+    return (
+    	<div>
+        	<p>Clicked: {count} times</p>
+            <button onClick={handleClick}>Click me</button>
+        </div>
+    )
+} 
+```
+
+The above example is the State Hook. Check out the react doc for more information. [Quick recap](https://reactjs.org/docs/hooks-state.html#recap)
+
+- [hooks overview](https://reactjs.org/docs/hooks-overview.html)
+- [useState hook](https://reactjs.org/docs/hooks-state.html)
 
 
 
