@@ -302,4 +302,4 @@ const Toggle = () => {
 The toggle works because in Js, `true && expression` evaluate to `expression`, 
 and `fasle && expression` always evaluates to `false`.
 
-- [react doc](https://reactjs.org/docs/conditional-rendering.html)
+- [react doc](https://reactjs.org/docs/conditional-rendering.html) ---
