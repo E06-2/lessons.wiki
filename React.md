@@ -255,24 +255,51 @@ The above example is the State Hook. Check out the react doc for more informatio
 
 - [hooks overview](https://reactjs.org/docs/hooks-overview.html)
 - [useState hook](https://reactjs.org/docs/hooks-state.html)
+- [faq use state](https://reactjs.org/docs/faq-state.html)
+- [set state](https://reactjs.org/docs/react-component.html#setstate)
 
+### Conditional Rendering
 
+Conditional rendering works the same way as in with JavaScript. There is an
+option to use the if-else operator in functions or the inline ternary operator 
+in the return statement.
 
+```jsx
+const UserGreet (props) => {
+    return <h1>Welcome back</h1>
 
+const GuestGreet (props) => {
+    return <h1>Please sign up</h1>
+}
 
+function Greeting(props) {
+  const isLoggedIn = props.isLoggedIn;
+  if (isLoggedIn) {
+    return <UserGreet />;
+  }
+  return <GuestGreet />;
+}
+```
+The code above renders a different component depending on the state of the value
+of `isLoggedIn`.
 
+And below is an example how you can use an inline code with Jsx
 
+```jsx
+const Toggle = () => {
+  const [toggle, setToggle] = useState(true);
 
+  return (
+    <div>
+      {toggle && <h1>This is some text</h1>}
+      <button onClick={() => setToggle(!toggle)}>
+        {toggle ? 'hide' : 'show'}
+      </button>
+    </div>
+  );
+};
+```
+The toggle works because in Js, `true && expression` evaluate to `expression`, 
+and `fasle && expression` always evaluates to `false`.
 
-
-
-
-
-
-
-
-
-
-
-
-
+- [react doc](https://reactjs.org/docs/conditional-rendering.html)
