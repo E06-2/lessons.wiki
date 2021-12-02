@@ -359,7 +359,7 @@ useEffect(() => {
 
 #### Dependencies argument
 
-The argument dependacies of `useEffect(callback, dependencies)` lets you control the 
+The argument dependencies of `useEffect(callback, dependencies)` lets you control the behavior of the function.
 
 - Not provided - runs after every rendering
 
