@@ -303,3 +303,100 @@ The toggle works because in Js, `true && expression` evaluate to `expression`,
 and `fasle && expression` always evaluates to `false`.
 
 - [react doc](https://reactjs.org/docs/conditional-rendering.html) ...
+
+### useEffect
+
+```jsx
+useEffect(callback[, dependencies]);
+```
+
+- `callback` is the function containing the side-effect logic. `callback` is executed right after changes were being pushed to DOM.
+- `dependencies` is an optional array of dependencies. `useEffect()` executes `callback` only if the dependencies have changed between renderings.
+
+In react class components the  method used to perform side effects is the `componentDidMount` and `componentDidUpdate`. Not with function components! Here a more simpler approach is sued with the hook `useEffect`.
+
+```jsx
+import React, { useState, useEffect } from 'react';
+
+function Example() {
+  const [count, setCount] = useState(0);
+
+  // Similar to componentDidMount and componentDidUpdate:
+  useEffect(() => {
+    // Update the document title using the browser API
+    document.title = `You clicked ${count} times`;
+  });
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+```
+
+Side effects are manually changing the DOM, data fetching as an example. There two common kinds of side effect; **those that don't require cleanup, and those that do**.
+
+#### Effects Without Cleanup
+
+The example above every time the user click the button, it cause the component to re-render. The useEffect function is being called every time there is a render in order to get the latest state. 
+
+#### Effects with Cleanup
+
+Cleanup function are used to prevent memory leak and make the application more effectively. We use a return keyword and use a function that clean the the running process.  An API call, or a setInterval.
+
+```jsx
+useEffect(() => {
+  // Side-effect...
+  return function cleanup() {
+    // Side-effect cleanup...
+  };
+}, dependencies);
+```
+
+#### Dependencies argument
+
+The argument dependacies of `useEffect(callback, dependencies)` lets you control the 
+
+- Not provided - runs after every rendering
+
+  ```jsx
+  useEffect(() => {
+      // Runs after EVERY rendering
+    });  
+  ```
+
+- Empty array [ ] - runs only once after the initial rendering
+
+  ```jsx
+  useEffect(() => {
+      // Runs ONCE
+    }, []);  
+  ```
+  
+- With Dependencies - side effect run when dependencies values changes
+  
+  ```jsx
+  function MyComponent({ prop }) {
+    const [state, setState] = useState('');
+    useEffect(() => {
+      // Runs ONCE after initial rendering
+      // and after every rendering ONLY IF `prop` or `state` changes
+    }, [prop, state]);
+  }
+  ```
+  
+#### useEffect resources
+
+- [Simpler explanation](https://dmitripavlutin.com/react-useeffect-explanation/)
+- [React doc](https://reactjs.org/docs/hooks-effect.html)
+- [How to example](https://www.digitalocean.com/community/tutorials/how-to-call-web-apis-with-the-useeffect-hook-in-react)
+- [video](https://www.youtube.com/watch?v=0ZJgIjIuY7U)
+
+
+
+
+
