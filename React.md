@@ -396,7 +396,33 @@ The argument dependencies of `useEffect(callback, dependencies)` lets you contro
 - [How to example](https://www.digitalocean.com/community/tutorials/how-to-call-web-apis-with-the-useeffect-hook-in-react)
 - [video](https://www.youtube.com/watch?v=0ZJgIjIuY7U)
 
+### useRef
 
+```jsx
+const refContainer = useRef(initialValue);
 
+//access the ref value
+const value = refContainer.current;
 
+//update the reference value
+refContaier.current = newValue;
+```
 
+This built-in hook accepts one argument as the initial value and returns a **mutable** reference (ref) object. The returned object has an important property called `.current` whose value is initialized with the passed argument.  
+
+There are a few good use cases for refs:
+
+- Managing focus, text selection, or media playback.
+- Triggering imperative animations.
+- Integrating with third-party DOM libraries (e.g. Canvas).
+
+Two things to remember about `useRef`:
+
+1. The value is *persisted* between re-rendering
+2. Updating *does not trigger* a re-rendering
+
+Read more:
+
+- [useRef](https://reactjs.org/docs/hooks-reference.html#useref)
+- [Refs and the DOM](https://reactjs.org/docs/refs-and-the-dom.html)
+- [useRef guide](https://dmitripavlutin.com/react-useref-guide/)
