@@ -521,7 +521,11 @@ function Counter() {
 }
 ```
 
+Resource:
 
+- [React doc](https://reactjs.org/docs/hooks-reference.html#usereducer)
+- [Easy guide](https://dmitripavlutin.com/react-usereducer/)
+- [video intro](https://www.youtube.com/watch?v=kK_Wqx3RnHk)
 
 
 
