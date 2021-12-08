@@ -484,9 +484,42 @@ function reducer(state, action) {
 }
 ```
 
+How it all comes together
+
 ![UseReducer](https://github.com/E06-2/lessons/blob/master/wiki_images/useReducer.png)
 
+- Event Handles calls the dispatch with the action object
+- Action object is redirect to the reducer
+- Reducer uses the action to update state (returns a new state)
+- React checks if the state was changed and if yes, it re-renders the component.
 
+This is a rewrite of the counter function from earlier [link](https://github.com/E06-2/lessons/wiki/React#state). 
+
+```jsx
+const initialState = {count: 0};
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'increment':
+      return {count: state.count + 1};
+    case 'decrement':
+      return {count: state.count - 1};
+    default:
+      throw new Error();
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  return (
+    <>
+      Count: {state.count}
+      <button onClick={() => dispatch({type: 'decrement'})}>-</button>
+      <button onClick={() => dispatch({type: 'increment'})}>+</button>
+    </>
+  );
+}
+```
 
 
 
