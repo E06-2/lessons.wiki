@@ -426,3 +426,77 @@ Read more:
 - [useRef](https://reactjs.org/docs/hooks-reference.html#useref)
 - [Refs and the DOM](https://reactjs.org/docs/refs-and-the-dom.html)
 - [useRef guide](https://dmitripavlutin.com/react-useref-guide/)
+
+### useReducer
+
+If your app is small, state management is easier done with the hook `useState`. This hook is just a rewrite (syntactic sugar ) for another hook `useReducer`. 
+
+As your project start to increase in size and complexities, it is a good idea to separate some logic. The component deals only with rendering data, and state logic is dealt elsewhere.
+
+```jsx
+const [state, dispatch] = useReducer(reducer, initialState, init);
+```
+
+The `useReducer` accepts two arguments. The first `reducer` is of type `(state, action) => newState`, and the second is the initial state. The return array contain 2 items, *current state* and *dispatch function*.
+
+ In order to change the state, we have to use the second argument from the array `dispatch`.
+
+The initial state `initialState` can be initialized in-line or as a separate constant. 
+
+```jsx
+const initialState = {count: 0};
+```
+
+The `dispatch` method accepts an **action** object that can be sent to the `reducer`. This objects describes how to update the state.
+
+```jsx
+// without payload
+const action = {
+  type: 'increment'
+};
+
+//with payload
+const action = {
+  type: 'add',
+  user: { 
+    name: 'John Smith',
+    email: 'jsmith@mail.com'
+  }
+};
+
+dispatch(action)
+```
+
+The `reducer` accepts two parameters: the *current state* and an `action object`. It returns then a **new state**. 
+
+```jsx
+function reducer(state, action) {
+  let newState
+  switch (action.type) {
+    case 'increment':
+      newState = {count: state.count + 1};
+    case 'decrement':
+      newState = {count: state.count - 1};
+    default:
+      throw new Error();
+  }
+  return newState;
+}
+```
+
+![UseReducer](https://github.com/E06-2/lessons/blob/master/wiki_images/useReducer.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
