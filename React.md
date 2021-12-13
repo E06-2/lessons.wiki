@@ -527,13 +527,31 @@ Resource:
 - [Easy guide](https://dmitripavlutin.com/react-usereducer/)
 - [video intro](https://www.youtube.com/watch?v=kK_Wqx3RnHk)
 
+## Portals
 
+Portals provide a first-class way to render children into a DOM node that exists outside the DOM hierarchy of the parent component.
 
+```jsx
+ReactDOM.createPortal(child, container)
+```
 
+The first argument `child` is a react renderable element, the second is a container DOM element. 
 
+### Usage
 
+```jsx
+//index.html
+<html>
+  <body>
+    <div id="root"></div>
+    <div id="modal"></div>
+  </body>
+</html>
 
+// modal.jsx
+const Modal =() => {
+    return createPortal(<Child />, document.querySelector('#modal'))
+}
+```
 
-
-
-
+The entry point for the app is the `#root` element. The modal is set apart as a sibling element on the DOM, but it behaves as a normal React child element from root, that includes event bubbling.
