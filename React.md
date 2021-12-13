@@ -107,7 +107,7 @@ Videos
 - [React Intro](https://www.youtube.com/watch?v=JPT3bFIwJYA)
 - [JSX](https://www.youtube.com/watch?v=7fPXI_MnBOY)
 
-### Framework
+## Framework
 MVC Concepts: V is for View (Brief Definition).
 
 The **Model View Controller** (MVC) design pattern specifies that application consist of a data model, presentation of the information and the control information.
@@ -122,7 +122,7 @@ The most attractive concept of the MVC pattern is separation of concerns.
 
 Modern web applications are very complex, and making a change can sometimes be a big headache.
 
-### React starting point
+## React starting point
 
 To create a new project we can use the short cut provided with the *create react*:
 
@@ -146,7 +146,7 @@ Once with the project created, to run the server we need to open the terminal ru
 
 React runs a server *usually* on port 3000. On your browser navigate to `http://localhost:3000/`. 
 
-### JSX
+## JSX
 
 The concept of JavaScript mixed with HTML (in our case the 'X', stands for XML) is the *language* of React. It is also just a syntactic sugar for creating specific JavaScript objects. Read more [here](https://reactjs.org/docs/introducing-jsx.html).
 
@@ -182,7 +182,7 @@ const element = (
 );
 ```
 
-### Components and Props 
+## Components and Props 
 
 It what makes it possible to break down the code base in smaller and independent  UI, that can be reused. 
 
@@ -211,7 +211,7 @@ For more information on components and props, check the:
 - [Understanding React Components](https://medium.com/the-andela-way/understanding-react-components-37f841c1f3bb)
 - [video](https://www.youtube.com/watch?v=Y2hgEGPzTZY)
 
-### State
+## State
 
 We will be using the newer version of react for handling state management in function components called hooks.
 
@@ -304,7 +304,7 @@ and `fasle && expression` always evaluates to `false`.
 
 - [react doc](https://reactjs.org/docs/conditional-rendering.html) ...
 
-### useEffect
+## useEffect
 
 ```jsx
 useEffect(callback[, dependencies]);
@@ -340,11 +340,11 @@ function Example() {
 
 Side effects are manually changing the DOM, data fetching as an example. There two common kinds of side effect; **those that don't require cleanup, and those that do**.
 
-#### Effects Without Cleanup
+### Effects Without Cleanup
 
 The example above every time the user click the button, it cause the component to re-render. The useEffect function is being called every time there is a render in order to get the latest state. 
 
-#### Effects with Cleanup
+### Effects with Cleanup
 
 Cleanup function are used to prevent memory leak and make the application more effectively. We use a return keyword and use a function that clean the the running process.  An API call, or a setInterval.
 
@@ -357,7 +357,7 @@ useEffect(() => {
 }, dependencies);
 ```
 
-#### Dependencies argument
+### Dependencies argument
 
 The argument dependencies of `useEffect(callback, dependencies)` lets you control the behavior of the function.
 
@@ -389,14 +389,14 @@ The argument dependencies of `useEffect(callback, dependencies)` lets you contro
   }
   ```
   
-#### useEffect resources
+### useEffect resources
 
 - [Simpler explanation](https://dmitripavlutin.com/react-useeffect-explanation/)
 - [React doc](https://reactjs.org/docs/hooks-effect.html)
 - [How to example](https://www.digitalocean.com/community/tutorials/how-to-call-web-apis-with-the-useeffect-hook-in-react)
 - [video](https://www.youtube.com/watch?v=0ZJgIjIuY7U)
 
-### useRef
+## useRef
 
 ```jsx
 const refContainer = useRef(initialValue);
@@ -427,7 +427,7 @@ Read more:
 - [Refs and the DOM](https://reactjs.org/docs/refs-and-the-dom.html)
 - [useRef guide](https://dmitripavlutin.com/react-useref-guide/)
 
-### useReducer
+## useReducer
 
 If your app is small, state management is easier done with the hook `useState`. This hook is just a rewrite (syntactic sugar ) for another hook `useReducer`. 
 
