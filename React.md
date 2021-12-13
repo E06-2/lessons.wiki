@@ -434,7 +434,7 @@ If your app is small, state management is easier done with the hook `useState`. 
 As your project start to increase in size and complexities, it is a good idea to separate some logic. The component deals only with rendering data, and state logic is dealt elsewhere.
 
 ```jsx
-const [state, dispatch] = useReducer(reducer, initialState, init);
+const [state, dispatch] = useReducer(reducer, initialState);
 ```
 
 The `useReducer` accepts two arguments. The first `reducer` is of type `(state, action) => newState`, and the second is the initial state. The return array contain 2 items, *current state* and *dispatch function*.
