@@ -555,3 +555,55 @@ const Modal =() => {
 ```
 
 The entry point for the app is the `#root` element. The modal is set apart as a sibling element on the DOM, but it behaves as a normal React child element from root, that includes event bubbling.
+
+## Children in JSX
+
+In JSX expressions that contain both an opening tag and a closing tag, the content between those tags is passed as a special prop: `props.children`. There are several different ways to pass children:
+
+```jsx
+// String Literals
+<MyComponent>Hello world!</MyComponent>
+
+//JSX Children
+<MyContainer>
+  <MyFirstComponent />
+  <MySecondComponent />
+</MyContainer>
+
+
+const Sidebar = (props)  {
+
+    return (
+        <div className="sidebar">
+            {props.children}
+        </div>
+    )
+}
+
+<Sidebar>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Posts</a>
+        <a href="#">Contact</a>
+    </nav>
+</Sidebar>
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
