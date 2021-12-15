@@ -571,7 +571,7 @@ In JSX expressions that contain both an opening tag and a closing tag, the conte
 </MyContainer>
 
 
-const Sidebar = (props)  {
+const Sidebar = (props) => {
 
     return (
         <div className="sidebar">
@@ -589,21 +589,62 @@ const Sidebar = (props)  {
 </Sidebar>
 ```
 
+## Context API
 
+Context provides a way to pass data through the component tree without having to pass props down manually at every level. Avoids **prop drilling**.
 
+Using the context in React requires 3 simple steps: *creating* the context, *providing* the context, and *consuming* the context.
 
+```jsx
+const MyContext = React.createContext(defaultValue);
+```
 
+`React.createContext` creates a context object that allows a component to subscribe to it. This gives access to the values (what's in store) from the closest matching `Provider`. The value argument passed is generally undefined. For other use cases for `defaultValue` read the documentation. 
 
+```jsx
+<MyContext.Provider value={/* some value */}>
+```
 
+Every Context object comes with a Provider React component that allows consuming components to subscribe to context changes.
 
+Descendants from this provider have access to the values passed by the `value` property. 
 
+```jsx
+// current value from MyContext
+const value = useContext(MyContext);
+// values to be used in a component
+const { data, loading, error } = value;
+```
 
+Accepts a context object (the value returned from `React.createContext`) and returns the current context value for that context. The current context value is determined by the `value` prop of the nearest `<MyContext.Provider>` above the calling component in the tree.
 
+An oversimplification of an App that uses the context API.
 
+```jsx
+import { useContext, createContext } from 'react';
+// step 1 create cotext
+const UserContext = createContext(undefined);
 
+const App = () => {
+    const userName = "John Smith";
+  return (
+      {/*Step 2 providing the context*/}
+    <UserContext.Provider value={userName}>
+      <UserInfo />
+    </UserContext.Provider>
+  );
+}
 
+const UserInfo = () => {
+  // Step 3 consuming the context
+  const userName = useContext(UserContext);
+  return <span>{userName}</span>;
+}
+```
 
+### Resources
 
-
-
-
+- [useContext](https://reactjs.org/docs/hooks-reference.html#usecontext)
+- [Context API](https://reactjs.org/docs/context.html)
+- [tutorial](https://www.digitalocean.com/community/tutorials/react-usecontext)
+- [Article](https://dmitripavlutin.com/react-context-and-usecontext/)
