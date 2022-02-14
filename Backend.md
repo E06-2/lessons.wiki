@@ -53,4 +53,4 @@ As you can see, express takes care of the meta information behind the curtains s
 ## Resources
 
 -  [Node Js guide](https://nodejs.org/en/docs/guides/)
-- [Http status code]([HTTP response status codes - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status))
+-  [Http status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
