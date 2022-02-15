@@ -79,4 +79,4 @@ Navigation to the `/home` end point should be title with the greetings.
 ## Resources
 
 -  [Node Js guide](https://nodejs.org/en/docs/guides/)
-- [Http status code]([HTTP response status codes - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status))
+-  [Http status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
