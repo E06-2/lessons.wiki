@@ -50,6 +50,32 @@ app.listen(8080, () => console.log("App running on port 8080"))
 
 As you can see, express takes care of the meta information behind the curtains so we concentrate only our content.
 
+## Creating different routes
+
+When visiting localhost on the correct port number takes you straight to the home page, as seen on the code `app.get('/')`. Ideally you want to have several end points or routes for the app.
+
+```js
+app.get('/api', (req, res) => {
+    res.json({ name: 'John', age: 21 });
+});
+```
+
+What the code is telling is that, if you navigate to the page `https://localhost:8080/api` , the response will be a JSON object. You can then use this route to fetch for data to be used on the client application.
+
+We can also send to the application html text to be displayed on the browser
+
+```js
+app.get('/home', (req, res ) => {
+    res.send(`
+    	<main>
+    		<h1>Hello To the home page</h1>
+    	</main>
+    `)
+})
+```
+
+Navigation to the `/home` end point should be title with the greetings. 
+
 ## Resources
 
 -  [Node Js guide](https://nodejs.org/en/docs/guides/)
