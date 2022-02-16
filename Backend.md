@@ -74,7 +74,70 @@ app.get('/home', (req, res ) => {
 })
 ```
 
-Navigation to the `/home` end point should be title with the greetings. 
+Navigation to the `/home` end point should be title with the greetings.
+
+### Preventing Cross-Origin Resource Sharing (CORS)
+
+Sending and requesting information to our application from different end points (url), we must explicit allow it by adding the following code in our backend application.
+
+```js
+//app.js
+
+const allowCrossDomain = function(req, res, next) {
+    res.header('Access-Control-Allow-Origin', "*");
+    res.header('Access-Control-Allow-Headers', "*");
+    res.header('Access-Control-Allow-Methods', "GET, PUT, POST, DELETE");
+    next();
+}
+
+app.use(allowCrossDomain);
+```
+
+ Anther way is to add the 'cors' library with npm: `$ npm i cors`, and using as such:
+
+```js
+const express = require('express')
+const cors = require('cors')
+const app = express()
+ 
+app.use(cors())
+```
+
+
+
+## MVC Patterns
+
+The MVC stands for Model, View and Controller. The View belongs to the client side whereas the Model and Controller belongs to the backend. This is a popular way to organize our code base and make more easier to scale up. 
+
+```sh
+.
+├── app.js
+├── controller
+│   └── public.js
+├── model
+│	└── db.js
+├── package.json
+└── package-lock.json
+
+```
+
+The above folder structure represents the backend. `app.js` is the entry point where every things starts. Inside the **controller** folder there is a `public.js`, where every communication between the client and the server will be put in here (the logic). 
+
+```js
+// app.js
+
+const express = require('express');
+const app = express();
+const public = require('./controller/public')
+
+// callback function imported from a different file
+app.get('/', public.main)
+
+app.listen(8080, () => console.log('App running on port 8080'));
+
+// public.js
+exports.main = (req, res) => res.send('some message')
+```
 
 ## Resources
 
