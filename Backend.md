@@ -103,8 +103,6 @@ const app = express()
 app.use(cors())
 ```
 
-
-
 ## MVC Patterns
 
 The MVC stands for Model, View and Controller. The View belongs to the client side whereas the Model and Controller belongs to the backend. This is a popular way to organize our code base and make more easier to scale up. 
@@ -139,7 +137,37 @@ app.listen(8080, () => console.log('App running on port 8080'));
 exports.main = (req, res) => res.send('some message')
 ```
 
+## Router
+
+Use the `express.Router` class to create modular, mountable route handlers. A `Router` instance is a complete middleware and routing system; for this reason, it is often referred to as a “mini-app”.
+
+The following example creates a router as a module, loads a middleware function in it, defines some routes, and mounts the router module on a path in the main app.
+
+Create a router file named `router.js` in the app directory, with the following content:
+
+```js
+const express = require('express');
+const public = require('../controller/public');
+const router = express.Router();
+
+router.get('/', public.main);
+router.get('/api', public.api);
+
+module.exports = router;
+```
+
+Then, load the router module in the app:
+
+```javascript
+const router = require('./router/router');
+
+//..
+
+app.use('/', router);
+```
+
 ## Resources
 
 -  [Node Js guide](https://nodejs.org/en/docs/guides/)
 -  [Http status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+-  [express guide](https://expressjs.com/en/guide/routing.html)
