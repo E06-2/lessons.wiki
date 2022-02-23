@@ -166,6 +166,53 @@ const router = require('./router/router');
 app.use('/', router);
 ```
 
+## CRUD operations and request body
+
+CRUD stands for Create, Read, Update and Delete. So far we only used the Read part, which is the same as get request. In order oder words, as we enter the url on the web browser and press enter, that is a get request. Or when we fetch an Api without and methods attached. The response will be a text, such as the html document, or a Json object. 
+
+```javascript
+// front end
+fetch('http://example.com/api')
+	.then(response => response.json())
+	.then(results => results)
+	.catch(err => console.log(err))
+
+// back end
+app.get('/api' (req, res) => {
+    res.json({name: "Joe", age: 21})
+})
+```
+
+Handling post request is very similar, however we must send a "body" or extra information to the backend (such as email and password), and we will also receive a response, such in a case of login, that receive a credentials and redirect to another page. 
+
+```js
+//frontend
+const url = 'http://example.com/login';
+const options = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, pass }),
+};
+
+fetch(url, options)
+    .then((response) => response.text())
+    .then((result) =>  // do something) 
+//backend
+
+//importand for parsing JSON
+app.use(express.json());
+          
+app.post('/login', (req, res) => {
+	const { email, pass } = req.body;
+	// do something with email pass
+    
+    res.send("Some response")
+})                 
+     
+```
+
+
+
 ## Resources
 
 -  [Node Js guide](https://nodejs.org/en/docs/guides/)
