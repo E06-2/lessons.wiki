@@ -67,9 +67,9 @@ We can also send to the application html text to be displayed on the browser
 ```js
 app.get('/home', (req, res ) => {
     res.send(`
-    	<main>
-    		<h1>Hello To the home page</h1>
-    	</main>
+        <main>
+            <h1>Hello To the home page</h1>
+        </main>
     `)
 })
 ```
@@ -99,7 +99,7 @@ app.use(allowCrossDomain);
 const express = require('express')
 const cors = require('cors')
 const app = express()
- 
+
 app.use(cors())
 ```
 
@@ -113,10 +113,9 @@ The MVC stands for Model, View and Controller. The View belongs to the client si
 ├── controller
 │   └── public.js
 ├── model
-│	└── db.js
+│    └── db.js
 ├── package.json
 └── package-lock.json
-
 ```
 
 The above folder structure represents the backend. `app.js` is the entry point where every things starts. Inside the **controller** folder there is a `public.js`, where every communication between the client and the server will be put in here (the logic). 
@@ -173,9 +172,9 @@ CRUD stands for Create, Read, Update and Delete. So far we only used the Read pa
 ```javascript
 // front end
 fetch('http://example.com/api')
-	.then(response => response.json())
-	.then(results => results)
-	.catch(err => console.log(err))
+    .then(response => response.json())
+    .then(results => results)
+    .catch(err => console.log(err))
 
 // back end
 app.get('/api' (req, res) => {
@@ -201,20 +200,86 @@ fetch(url, options)
 
 //importand for parsing JSON
 app.use(express.json());
-          
+
 app.post('/login', (req, res) => {
-	const { email, pass } = req.body;
-	// do something with email pass
-    
+    const { email, pass } = req.body;
+    // do something with email pass
+
     res.send("Some response")
 })                 
-     
 ```
+
+## Database mongodb and mongoose
+
+Using data locally is ok for testing our application, but doesn't do well for production. 
+
+Saving our data in json format in mongodb noSQL database. In our node application we start by installing the mongoose package with `npm i mongoose` and requiring to the file `db.js` inside the config folder.
+
+```js
+//db.js
+const mongoose = require('mongoose');
+
+const dbURI = 'Your mongo db URI';
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(dbURI);
+        console.log('Mongo is ready!');
+    } catch (err) {
+        console.log(err);
+        process.exit(1);
+    }
+};
+
+module.exports = connectDB;
+
+//app.js
+// ...
+const db = require('./config/db');
+db();
+//...
+```
+
+It is also required that we have an schema that match the 'shape' of how the data is represented. That goes inside the folder **model**. 
+
+```js
+// usersModel.js
+const mongoose = require('mongoose');
+const Schema = mongoose.Schema;
+
+const users = new Schema({
+  email: String,
+  pass: String
+});
+
+const Blog = mongoose.model('users', users);
+module.exports = Blog;
+```
+
+Getting data from the data base from our controllers auth
+
+```js
+// authController.js
+const userModel = require('./model/userModel')
+
+exports.login = (req, res) => {
+    const {email, pass} => req.body
+    
+    userModel.findOne({email, pass}, (err, doc) => {
+    if(err) // do something with err
+        
+    res.send(/*send some info with doc*/)
+	})
+}
+```
+
+
 
 
 
 ## Resources
 
--  [Node Js guide](https://nodejs.org/en/docs/guides/)
--  [Http status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
--  [express guide](https://expressjs.com/en/guide/routing.html)
+- [Node Js guide](https://nodejs.org/en/docs/guides/)
+- [Http status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+- [express guide](https://expressjs.com/en/guide/routing.html)
+- [Mongoose docs](https://mongoosejs.com/docs/guide.html)
