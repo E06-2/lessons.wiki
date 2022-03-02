@@ -275,6 +275,9 @@ exports.login = (req, res) => {
 
 ## Bcrypt
 
+Short video explanation:
+- [Bcrypt & Password Security - An Introduction](https://www.youtube.com/watch?v=O6cmuiTBZVs)
+
 We use bcrypt, to hash (generate random characters) and hide the original password that will be stored on the database. In case the data base is compromised, the hacker won't see the password and try to use to login in different websites (This is also important to use unique password).
 
 This encryption method is slow by design. The slowness is done on propose to make dictionary attack more difficult. 
