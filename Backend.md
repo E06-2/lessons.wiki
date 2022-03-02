@@ -273,6 +273,71 @@ exports.login = (req, res) => {
 }
 ```
 
+## Bcrypt
+
+We use bcrypt, to hash (generate random characters) and hide the original password that will be stored on the database. In case the data base is compromised, the hacker won't see the password and try to use to login in different websites (This is also important to use unique password).
+
+This encryption method is slow by design. The slowness is done on propose to make dictionary attack more difficult. 
+
+Two different users might still use the same password, and to store completely unique hashes, we **salt** the password before hashing. Salt adds on additional character to the passward.
+
+Install via npm: 
+
+```bash
+npm install bcrypt
+```
+
+How to use it: 
+
+```js
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
+const pass = 'letmein';
+
+//hashing 
+bcrypt
+    .hash(pass, saltRounds)
+    .then((hash) => {
+        // save data to database
+    })
+    .catch((e) => console.log(e));
+
+// comparing
+bcrypt
+    .compare(pass, hashedPass)
+    .then((res) => {
+        // return true if hashed password matches user pass
+    })
+    .catch((e) => console.log(e))
+
+// With async/await
+(async () => {
+    const hashed = await bcrypt.hash(pass, saltRounds);
+    console.log(hashed);
+})();
+
+(async () => {
+    const match = await compare(pass, hashedPass);
+    console.log(match);
+})();
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
