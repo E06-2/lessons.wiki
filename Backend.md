@@ -322,15 +322,69 @@ bcrypt
 })();
 ```
 
+## Authentication ans Authorization (JWT)
 
+- [jwt - introduction](https://jwt.io/introduction)
 
+Often we navigate to pages that are available only to one user, such as your email inbox, or bank account. In order to access those pages you need some personal unique identifier (user-name, email) and a password. Once the website, in this example or email,  establish who you are, you are able to navigate to different pages inside. You can see your inbox, go the the trash folder. And each time you navigate a different page, no further proof of who you are is need. Because your email provider *remembers* you. 
 
+Two concepts from the above paragraph: 
 
+- **Authentication** is the process of verifying a user’s identification  through the acquisition of credentials and using those credentials to  confirm the user’s identity.
+-  **Authorization** is the process of allowing authenticated users access to resources. Once the user is logged in, each subsequent request will include the **token** , allowing the user to access routes, services, and resources that  are permitted with that token. 
 
+**JSON Web Token** (JWT) defines a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be  verified and trusted because it is digitally signed. 
 
+The structure of a JWT is dived in three and separated by dots:
 
+- Header
+- Payload
+- Signature
 
+```js
+/*Header.payload.signature*/
+xxxxxxxx.xxyyyyy.zzzzzzzzzz
+```
 
+The Header part, consist in meta data,  such as the the type of token and the signing algorithm.
+
+```json
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+```
+
+The payload, is the information about the user, e.g. name, admin privileges. 
+
+```json
+{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "admin": true
+}
+```
+
+The final part, the signature is used to verify the message wasn't changed along the  way.
+
+```sh
+HMACSHA256(
+  base64UrlEncode(header) + "." +
+  base64UrlEncode(payload),
+  secret)
+```
+
+Tokens, shouldn't be kept longer than necessary, and should therefore expire at some point. (Expiration date/time).
+
+Ideally, token should not be stored in the browser storage (localStorage, cookies). Best practice is to use the `Authorization` headers.
+
+Whenever the user wants to access a protected route or resource, the user agent should send the JWT, typically in the **Authorization** header using the **Bearer** schema. The content of the header should look like the following:
+
+```sh
+Authorization: Bearer <token>
+```
+
+The server's protected routes will check for a valid JWT in the `Authorization` header, and if it's present, the user will be allowed to access protected resources.
 
 
 
