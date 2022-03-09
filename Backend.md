@@ -389,7 +389,30 @@ Authorization: Bearer <token>
 
 The server's protected routes will check for a valid JWT in the `Authorization` header, and if it's present, the user will be allowed to access protected resources.
 
+## Express middleware
 
+- [Writing middleware](https://expressjs.com/en/guide/writing-middleware.html)
+- [Using middleware](https://expressjs.com/en/guide/using-middleware.html)
+
+Express middle ware looks very similar to the express callback function, except that it has a third parameter called `next`. The job of the `next()` call is to instruct to function to continue to the next call stack. It is common to use this expression when for example checking if the user has authorization to access a specific route. 
+
+```javascript
+const express = require('express');
+const app = express();
+
+// mounts the json() middleware to use throughout the app
+app.use(express.json());
+
+const myLogger = (req, res, next) =>
+  console.log('LOGGED')
+  next()
+}
+
+// 'LOGGED' will print we user navigate to root page.
+app.get('/', myLogger, (req, res) => {
+    res.send('Hello World!')
+})
+```
 
 
 
