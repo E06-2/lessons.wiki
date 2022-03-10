@@ -4,6 +4,9 @@ In the following pages you will find summary and further reading for the classes
 
 ### Resources
 
+- [HTML mdn reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference)
+- [CSS mdn reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
+- [Sass docs](https://sass-lang.com/documentation)
 - [Eloquent Javascript (book)](https://eloquentjavascript.net/)
 - [Javascript Info](https://javascript.info/intro)
 - [ReactJs Docs](https://reactjs.org/docs/getting-started.html)
