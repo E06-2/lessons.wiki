@@ -403,7 +403,7 @@ const app = express();
 // mounts the json() middleware to use throughout the app
 app.use(express.json());
 
-const myLogger = (req, res, next) =>
+const myLogger = (req, res, next) => {
   console.log('LOGGED')
   next()
 }
@@ -413,15 +413,6 @@ app.get('/', myLogger, (req, res) => {
     res.send('Hello World!')
 })
 ```
-
-
-
-
-
-
-
-
-
 ## Resources
 
 - [Node Js guide](https://nodejs.org/en/docs/guides/)
