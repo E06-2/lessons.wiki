@@ -4,6 +4,7 @@ In the following pages you will find summary and further reading for the classes
 
 ### Resources
 
+- [Git reference guide](https://www.atlassian.com/git/tutorials/what-is-version-control)
 - [HTML mdn reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference)
 - [CSS mdn reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
 - [Sass docs](https://sass-lang.com/documentation)
